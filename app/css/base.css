@@ -1,0 +1,320 @@
+/* PANTALLA DE ACCESO */
+#auth-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.auth-card {
+    background: #1e1e1e;
+    padding: 35px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    width: 340px;
+    border: 1px solid #333;
+}
+
+.auth-card h2 {
+    color: #ffffff;
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 22px;
+}
+
+.auth-card p {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+    background: #2a2a2a;
+    color: white;
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--navy-secondary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.auth-card button:hover {
+    background-color: var(--navy-primary);
+}
+
+.error-msg {
+    color: #d9534f;
+    font-size: 13px;
+    margin-top: 10px;
+    display: none;
+}
+
+/* CONTENEDOR PRINCIPAL DEL DOCUMENTO */
+#app-container {
+    display: none;
+    max-width: 950px;
+    margin: 0 auto;
+    background: var(--dark-surface);
+    color: var(--text-dark);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #1e293b;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8);
+}
+
+/* BARRA SUPERIOR DE NAVEGACIÓN Y ACCIONES */
+.top-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-tab {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-tab.active {
+    background-color: var(--navy-primary);
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.right-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cloud-status-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background-color: #0b1220;
+    border: 1px solid var(--border-color);
+    color: #cbd5e1;
+}
+
+.btn-new-quote {
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s;
+}
+
+.btn-new-quote:hover {
+    background-color: #1b5e20;
+}
+
+/* SECCIONES DE VISTA */
+.app-view {
+    display: none;
+}
+
+.app-view.active-view {
+    display: block;
+}
+
+/* ENCABEZADO CON LOGO Y TÍTULO */
+.canva-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--navy-primary);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.brand-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand-logo-container svg {
+    width: 55px;
+    height: 55px;
+}
+
+.brand-text-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: #60a5fa;
+    letter-spacing: 0.5px;
+    line-height: 1.1;
+}
+
+.brand-sub {
+    font-size: 10px;
+    color: #93c5fd;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.doc-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #f8fafc;
+    text-align: right;
+    letter-spacing: 0.5px;
+}
+
+/* DATOS DEL CLIENTE Y CAMPOS */
+.client-info-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.field-group label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #93c5fd;
+    margin-bottom: 3px;
+    text-transform: uppercase;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+    padding: 8px 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    font-size: 12px;
+    background-color: var(--dark-input);
+    color: #f8fafc;
+    outline: none;
+    font-family: inherit;
+    color-scheme: dark;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+    border-color: #60a5fa;
+}
+
+.input-with-symbol {
+    display: flex;
+    align-items: center;
+    background-color: var(--dark-input);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 0 8px;
+}
+
+.input-with-symbol input {
+    border: none;
+    background: transparent;
+    color: #f8fafc;
+    padding: 8px 0;
+    width: 100%;
+    outline: none;
+    font-size: 12px;
+}
+
+.input-with-symbol span {
+    font-weight: bold;
+    color: #93c5fd;
+    font-size: 12px;
+}
+
+/* NOTAS Y PIE DE PÁGINA */
+.commercial-notes {
+    background-color: var(--navy-primary);
+    color: white;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 11px;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.commercial-notes ul {
+    margin: 5px 0 0 18px;
+    padding: 0;
+}
+
+.footer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--border-color);
+    padding-top: 12px;
+    font-size: 11px;
+    color: #93c5fd;
+    font-weight: 600;
+}
+
+.btn-print {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--navy-secondary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.btn-print:hover {
+    background-color: var(--navy-primary);
+}
+

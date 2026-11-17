@@ -1,0 +1,258 @@
+/* IMPRESIÓN Y PDF 100% PROFESIONAL Y ESTÉTICA (CARTA) */
+@page {
+    size: letter portrait;
+    margin: 6mm 7mm;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-sizing: border-box !important;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #1d2d44 !important;
+        font-size: 8.5px !important;
+        line-height: 1.25 !important;
+    }
+
+    #auth-screen,
+    #image-lightbox,
+    .action-buttons-row,
+    .btn-save-cloud,
+    .btn-print,
+    .toast-container,
+    .top-action-bar,
+    .excel-calc-box,
+    .btn-add-subpartida,
+    .btn-delete-row,
+    .btn-delete-single,
+    .btn-delete-muestra-hover,
+    .btn-change-thumb,
+    .history-panel,
+    .image-box span {
+        display: none !important;
+    }
+
+    #app-container {
+        display: block !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+    }
+
+    .app-view {
+        display: none !important;
+    }
+
+    .app-view.active-view {
+        display: block !important;
+    }
+
+    .canva-header {
+        margin: 0 0 5px !important;
+        padding-bottom: 4px !important;
+        border-bottom-width: 2px !important;
+    }
+
+    .brand-logo-container svg {
+        width: 38px !important;
+        height: 38px !important;
+    }
+
+    .brand-text-title,
+    .doc-title {
+        font-size: 15px !important;
+    }
+
+    .brand-sub {
+        font-size: 7.5px !important;
+    }
+
+    .client-info-row {
+        gap: 6px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .field-group label {
+        font-size: 7.5px !important;
+        margin-bottom: 1px !important;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea,
+    .input-with-symbol input,
+    .impuesto-subtotal-box {
+        padding: 3px 5px !important;
+        font-size: 8.5px !important;
+        min-height: 20px !important;
+        background: #ffffff !important;
+        border: 1px solid var(--border-color) !important;
+    }
+
+    .product-spec-grid {
+        gap: 8px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .card-box,
+    .aduanas-box,
+    .muestras-productos-box,
+    .sheets-calc-box,
+    .subpartida-row,
+    .muestra-item-card,
+    .impuesto-dinamico-row {
+        background: #ffffff !important;
+        color: #1d2d44 !important;
+        border-color: #a3bac3 !important;
+    }
+
+    .calc-table,
+    .calc-table th,
+    .calc-table td,
+    .calc-table input,
+    .calc-table select,
+    .field-group input,
+    .field-group select,
+    .field-group textarea,
+    .input-with-symbol,
+    .input-with-symbol input {
+        background: #ffffff !important;
+        color: #1d2d44 !important;
+        border-color: #a3bac3 !important;
+    }
+
+    .calc-table th,
+    .section-header-row {
+        background: #eef4f8 !important;
+        color: #0b2545 !important;
+    }
+
+    .brand-text-title,
+    .doc-title,
+    .field-group label,
+    .muestra-footer-info,
+    .footer-info {
+        color: #0b2545 !important;
+    }
+
+    .card-box {
+        padding: 6px !important;
+        border-width: 1px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin-bottom: 6px !important;
+    }
+
+    .card-header-title {
+        margin-bottom: 4px !important;
+        padding: 4px !important;
+        font-size: 9.5px !important;
+    }
+
+    .image-box {
+        min-height: 105px !important;
+        max-height: 135px !important;
+        padding: 4px !important;
+        overflow: hidden !important;
+        border: 1px solid var(--border-color) !important;
+        background: #ffffff !important;
+    }
+
+    .gallery-container.single-img img {
+        max-height: 120px !important;
+    }
+
+    .gallery-container.multi-img img {
+        width: 55px !important;
+        height: 55px !important;
+    }
+
+    .aduanas-box,
+    .muestras-productos-box,
+    .sheets-calc-box,
+    .dashboard-kpi-container,
+    .commercial-notes,
+    .footer-info {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        margin: 5px 0 !important;
+    }
+
+    .aduanas-box,
+    .muestras-productos-box {
+        padding: 6px !important;
+        border-width: 1px !important;
+    }
+
+    .subpartida-row,
+    .muestra-item-card,
+    .impuesto-dinamico-row {
+        padding: 4px !important;
+        margin-bottom: 4px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .calc-main-title {
+        padding: 4px !important;
+        font-size: 9.5px !important;
+    }
+
+    .calc-sub-title {
+        padding: 2px !important;
+        font-size: 7.5px !important;
+    }
+
+    .calc-table th,
+    .calc-table td {
+        padding: 3px 5px !important;
+        font-size: 8px !important;
+        line-height: 1.15 !important;
+    }
+
+    .kpi-card {
+        padding: 6px !important;
+        border-left-width: 3px !important;
+    }
+
+    .kpi-title {
+        font-size: 7.5px !important;
+        margin-bottom: 1px !important;
+    }
+
+    .kpi-value {
+        font-size: 14px !important;
+    }
+
+    .commercial-notes {
+        padding: 6px 8px !important;
+        font-size: 7.5px !important;
+    }
+
+    .commercial-notes ul {
+        margin-top: 2px !important;
+    }
+
+    .footer-info {
+        padding-top: 4px !important;
+        font-size: 7.5px !important;
+    }
+
+    * {
+        orphans: 3;
+        widows: 3;
+    }
+}
+

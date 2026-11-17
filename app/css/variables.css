@@ -1,0 +1,24 @@
+:root {
+    --navy-primary: #0b2545;
+    --navy-secondary: #1e4d8c;
+    --blue-accent: #60a5fa;
+    --light-bg: #1e293b;
+    --border-color: #334155;
+    --text-dark: #f1f5f9;
+    --dark-surface: #0f172a;
+    --dark-card: #162032;
+    --dark-input: #0b1220;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #070b14;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 20px;
+}
+

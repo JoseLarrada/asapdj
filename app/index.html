@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Integral de Cotizaciones - ASAP DJ S.A.S.</title>
+    <link rel="stylesheet" href="./css/variables.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/components.css">
+    <link rel="stylesheet" href="./css/print.css">
+    <!-- SUPABASE CLIENT CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- PANTALLA DE ACCESO -->
+    <div id="auth-screen">
+        <div class="auth-card">
+            <h2>ASAP DJ S.A.S.</h2>
+            <p>Acceso Seguro al Cotizador Corporativo</p>
+            <input type="password" id="password-input" placeholder="Ingrese Contraseña">
+            <button type="button" id="btn-login">INGRESAR AL SISTEMA</button>
+            <div id="error-msg" class="error-msg">Contraseña incorrecta</div>
+        </div>
+    </div>
+
+    <!-- VISOR MODAL DE IMAGEN -->
+    <div id="image-lightbox">
+        <button type="button" id="lightbox-close">✕</button>
+        <img id="lightbox-img" src="" alt="Vista Ampliada">
+    </div>
+
+    <!-- DOCUMENTO PRINCIPAL -->
+    <div id="app-container">
+
+        <div class="top-action-bar">
+            <div class="nav-tabs">
+                <button type="button" id="tab-principal" class="btn-tab active">📦 Cotización Comercial</button>
+                <button type="button" id="tab-muestras" class="btn-tab">✈️ Cotización Muestras (Courier)</button>
+            </div>
+            <div class="right-actions">
+                <span id="cloud-status-badge" class="cloud-status-badge">🟢 Nube conectada</span>
+                <button type="button" id="btn-new-quote" class="btn-new-quote">🔄 Limpiar Hoja Actual</button>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VISTA 1: COTIZACIÓN COMERCIAL
+             ======================================================== -->
+        <div id="view-principal" class="app-view active-view">
+            <div class="canva-header">
+                <div class="brand-logo-container">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="asapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1e4d8c"/>
+                                <stop offset="50%" stop-color="#0b2545"/>
+                                <stop offset="100%" stop-color="#051329"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M100 20 L160 140 L125 140 L100 85 L75 140 L40 140 Z" fill="url(#asapGrad)" />
+                        <path d="M30 115 Q100 80 170 95 Q100 105 30 115 Z" fill="#2a6f97" />
+                    </svg>
+                    <div>
+                        <div class="brand-text-title">ASAP DJ S.A.S.</div>
+                        <div class="brand-sub">SOLUCIONES COMERCIALES E IMPORTACIONES</div>
+                    </div>
+                </div>
+                <div class="doc-title">PROPUESTA COMERCIAL</div>
+            </div>
+
+            <div class="client-info-row">
+                <div class="field-group">
+                    <label>Cliente / Empresa</label>
+                    <input type="text" id="input-cliente" placeholder="Nombre de la empresa o cliente">
+                </div>
+                <div class="field-group">
+                    <label>Fecha</label>
+                    <input type="date" id="input-fecha">
+                </div>
+                <div class="field-group">
+                    <label>N.° de Cotización</label>
+                    <input type="text" id="input-cotiz" value="COT-2026-001">
+                </div>
+            </div>
+
+            <div class="product-spec-grid">
+                <div class="card-box">
+                    <div class="card-header-title" id="img-header-title">IMAGEN DEL PRODUCTO (MÁX. 10)</div>
+                    <div class="image-box" id="image-container-box">
+                        <div id="gallery-wrapper" class="gallery-container single-img">
+                            <span id="upload-text" style="color:#94a3b8; font-size:12px; text-align:center;">📷 Haz clic para cargar fotos</span>
+                        </div>
+                        <input type="file" id="file-input" accept="image/*" multiple style="display:none">
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <div class="card-header-title">FICHA TÉCNICA Y ESPECIFICACIONES</div>
+                    <div class="tech-form-grid">
+                        <div class="field-group">
+                            <label>Producto</label>
+                            <input type="text" id="prod-nombre" placeholder="Nombre del equipo">
+                        </div>
+                        <div class="field-group">
+                            <label>Referencia</label>
+                            <input type="text" id="prod-ref" placeholder="Ej. HUSH-400">
+                        </div>
+                        <div class="field-group">
+                            <label>Marca</label>
+                            <input type="text" id="prod-marca" placeholder="Marca fabricante">
+                        </div>
+                        <div class="field-group">
+                            <label>Modelo</label>
+                            <input type="text" id="prod-modelo" placeholder="Modelo técnico">
+                        </div>
+                        <div class="field-group">
+                            <label>Cantidad</label>
+                            <input type="number" id="prod-cant" value="1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OBSERVACIONES -->
+            <div class="card-box" style="margin-bottom: 20px;">
+                <div class="card-header-title">OBSERVACIONES / DETALLES DE EMPAQUE (LIBRE)</div>
+                <div class="field-group" style="margin-top: 8px;">
+                    <textarea id="prod-spec" rows="4" placeholder="Escribe tu observación o detalle de empaque..."></textarea>
+                </div>
+            </div>
+
+            <!-- BARRA EXCEL -->
+            <div class="excel-calc-box">
+                <div class="excel-calc-label"><span>🧮 CÁLCULO RÁPIDO (EXCEL):</span></div>
+                <input type="text" id="excel-formula" class="excel-calc-input" placeholder="Ej: =0.98*200">
+                <div id="excel-result-display" class="excel-calc-result">$0.00</div>
+                <button type="button" id="btn-apply-fob" class="btn-apply-fob">Aplicar como FOB</button>
+            </div>
+
+            <!-- SUBPARTIDAS -->
+            <div class="aduanas-box">
+                <div class="aduanas-header-row">
+                    <div class="card-header-title" style="margin:0; flex:1; text-align:left; padding:6px 10px;">DATOS ADUANEROS Y SUBPARTIDAS CON FOB INDIVIDUAL</div>
+                    <button type="button" id="btn-add-subpartida" class="btn-add-subpartida">➕ Añadir Subpartida</button>
+                </div>
+                <div id="subpartidas-container"></div>
+            </div>
+
+            <!-- TABLA CALCULADORA -->
+            <div class="sheets-calc-box">
+                <div class="calc-main-title">COTIZACIÓN RÁPIDA DE IMPORTACIÓN - PANEL DE CÁLCULO</div>
+                <div class="calc-sub-title">Simulador Ejecutivo • Liquidación Aduanera, Fletes y Tributos</div>
+                <table class="calc-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 32%;">VARIABLES DE ENTRADA</th>
+                            <th style="width: 10%;">UNIDAD</th>
+                            <th style="width: 15%;">VALOR</th>
+                            <th style="width: 25%;">RESUMEN DE LIQUIDACIÓN</th>
+                            <th style="width: 9%;">TOTAL USD</th>
+                            <th style="width: 9%;">TOTAL COP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Valor de la Mercancía (Suma FOB)</td>
+                            <td>USD</td>
+                            <td><input type="number" id="val-fob" value="0" readonly style="background:#0b1220; color:#94a3b8;"></td>
+                            <td>Valor en Aduanas (Base CIF)</td>
+                            <td id="res-cif" style="text-align:right;">$0,00</td>
+                            <td id="res-cif-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>¿Proveedor conseguido por la empresa?</td>
+                            <td>Opción</td>
+                            <td>
+                                <select id="val-proveedor">
+                                    <option value="NO" selected>NO</option>
+                                    <option value="SI">SI</option>
+                                </select>
+                            </td>
+                            <td>Impuestos Aduaneros (Arancel + IVA)</td>
+                            <td id="res-impuestos" style="text-align:right;">$0,00</td>
+                            <td id="res-impuestos-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Volumen de Mercancía en m³ (CBM)</td>
+                            <td>m³</td>
+                            <td><input type="number" id="val-cbm" value="0"></td>
+                            <td>Gastos operativos y de nacionalización</td>
+                            <td id="res-gastos-op" style="text-align:right;">$0,00</td>
+                            <td id="res-gastos-op-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Cantidad Contenedores 40ft</td>
+                            <td>FCL</td>
+                            <td><input type="number" id="val-contenedores" value="0"></td>
+                            <td>Gastos Portuarios</td>
+                            <td id="res-gastos-portuarios" style="text-align:right;">$0,00</td>
+                            <td id="res-gastos-portuarios-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Flete Internacional</td>
+                            <td>USD</td>
+                            <td><input type="number" id="val-flete" value="0"></td>
+                            <td id="label-honorarios-output">Honorarios Empresa (5%)</td>
+                            <td id="res-honorarios" style="text-align:right;">$0,00</td>
+                            <td id="res-honorarios-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Gastos operativos fijos</td>
+                            <td>USD</td>
+                            <td><input type="number" id="val-gastos" value="0" readonly style="background:#0b1220; color:#94a3b8;"></td>
+                            <td>Tarifa Consultoría Comercial</td>
+                            <td id="res-consultoria" style="text-align:right;">$0,00</td>
+                            <td id="res-consultoria-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Gastos Portuarios Input</td>
+                            <td>USD</td>
+                            <td><input type="number" id="val-gastos-portuarios-input" value="0"></td>
+                            <td>Descuento Consultoría</td>
+                            <td id="res-desc-consultoria" style="text-align:right;">-$0,00</td>
+                            <td id="res-desc-consultoria-cop" style="text-align:right;">-$0</td>
+                        </tr>
+                        <tr>
+                            <td>Seguro Internacional</td>
+                            <td>USD</td>
+                            <td><input type="number" id="val-seguro" value="0"></td>
+                            <td>Subtotal Servicios de Asesoría</td>
+                            <td id="res-subtotal-asesoria" style="text-align:right;">$0,00</td>
+                            <td id="res-subtotal-asesoria-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr class="section-header-row"><td colspan="3">HONORARIOS Y TRM</td><td colspan="3"></td></tr>
+                        <tr>
+                            <td>% Honorarios Empresa</td>
+                            <td>% FOB</td>
+                            <td><input type="number" id="val-comision" value="0" step="0.5"></td>
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>Tarifa Consultoría (USD)</td>
+                            <td>USD</td>
+                            <td><input type="number" id="val-tarifa-cons" value="0"></td>
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>TRM (COP/USD)</td>
+                            <td>COP</td>
+                            <td><input type="number" id="val-trm" value="0"></td>
+                            <td colspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>Beneficio Consultoría</td>
+                            <td>Estado</td>
+                            <td>
+                                <select id="val-beneficio">
+                                    <option value="100" selected>100% Descuento</option>
+                                    <option value="0">0% Descuento</option>
+                                </select>
+                            </td>
+                            <td colspan="3"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-kpi-container">
+                <div class="kpi-card">
+                    <div class="kpi-title">TOTAL INVERSIÓN ESTIMADA (USD)</div>
+                    <div class="kpi-value" id="kpi-usd">$0,00</div>
+                </div>
+                <div class="kpi-card" style="border-left-color: #8da9c4;">
+                    <div class="kpi-title">TOTAL EQUIVALENTE EN PESOS (COP)</div>
+                    <div class="kpi-value" id="kpi-cop">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================================
+             VISTA 2: MUESTRAS COURIER
+             ======================================================== -->
+        <div id="view-muestras" class="app-view">
+            <div class="canva-header">
+                <div class="brand-logo-container">
+                    <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="asapGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#1e4d8c"/>
+                                <stop offset="50%" stop-color="#0b2545"/>
+                                <stop offset="100%" stop-color="#051329"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M100 20 L160 140 L125 140 L100 85 L75 140 L40 140 Z" fill="url(#asapGrad2)" />
+                        <path d="M30 115 Q100 80 170 95 Q100 105 30 115 Z" fill="#2a6f97" />
+                    </svg>
+                    <div>
+                        <div class="brand-text-title">ASAP DJ S.A.S.</div>
+                        <div class="brand-sub">LOGÍSTICA INTERNACIONAL Y MUESTRAS</div>
+                    </div>
+                </div>
+                <div class="doc-title">COTIZACIÓN DE MUESTRAS (COURIER)</div>
+            </div>
+
+            <div class="product-spec-grid">
+                <div class="card-box">
+                    <div class="card-header-title" id="m-img-header-title">IMAGEN GENERAL DE MUESTRAS (MÁX. 10)</div>
+                    <div class="image-box" id="muestra-main-image-box">
+                        <div id="muestra-main-gallery-wrapper" class="gallery-container single-img">
+                            <span style="color:#94a3b8; font-size:12px; text-align:center;">📷 Haz clic para cargar fotos</span>
+                        </div>
+                        <input type="file" id="muestra-main-file-input" accept="image/*" multiple style="display:none">
+                    </div>
+                </div>
+
+                <div class="card-box">
+                    <div class="card-header-title">DATOS DEL CLIENTE Y COURIER</div>
+                    <div class="tech-form-grid">
+                        <div class="field-group">
+                            <label>Cliente / Empresa</label>
+                            <input type="text" id="m-input-cliente" placeholder="Nombre de la empresa">
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <div class="field-group">
+                                <label>Fecha</label>
+                                <input type="date" id="m-input-fecha">
+                            </div>
+                            <div class="field-group">
+                                <label>N.° Cotización Muestra</label>
+                                <input type="text" id="m-input-cotiz" value="MUE-2026-001">
+                            </div>
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <div class="field-group">
+                                <label>Transportadora</label>
+                                <select id="courier-empresa">
+                                    <option value="DHL">DHL Express</option>
+                                    <option value="FEDEX">FedEx</option>
+                                    <option value="UPS">UPS</option>
+                                    <option value="TNT">TNT / Otro</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label>Tarifa Kilo (USD/Kg)</label>
+                                <input type="number" id="courier-tarifa-kg" value="12.0" step="0.5">
+                            </div>
+                        </div>
+                        <div class="field-group">
+                            <label>TRM (COP/USD)</label>
+                            <input type="number" id="courier-trm" value="3100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OBSERVACIONES MUESTRAS -->
+            <div class="card-box" style="margin-bottom: 20px;">
+                <div class="card-header-title">OBSERVACIONES / CONDICIONES COURIER (LIBRE)</div>
+                <div class="field-group" style="margin-top: 8px;">
+                    <textarea id="m-prod-spec" rows="3" placeholder="Observaciones específicas para muestras courier..."></textarea>
+                </div>
+            </div>
+
+            <div class="muestras-productos-box">
+                <div class="aduanas-header-row">
+                    <div class="card-header-title" style="margin:0; flex:1; text-align:left; padding:6px 10px;">LISTADO DE PRODUCTOS MUESTRA</div>
+                    <button type="button" id="btn-add-muestra" class="btn-add-subpartida">➕ Añadir Producto</button>
+                </div>
+                <div id="muestras-container"></div>
+            </div>
+
+            <!-- IMPUESTOS APROXIMADOS POR PORCENTAJE Y OTROS CARGOS (+) EN MUESTRAS -->
+            <div class="aduanas-box">
+                <div class="aduanas-header-row">
+                    <div class="card-header-title" style="margin:0; flex:1; text-align:left; padding:6px 10px;">IMPUESTOS APROXIMADOS (CÁLCULO POR %) Y OTROS CARGOS</div>
+                    <button type="button" id="btn-add-impuesto" class="btn-add-subpartida">➕ Añadir Impuesto / Cargo</button>
+                </div>
+                <div id="impuestos-dinamicos-muestras"></div>
+            </div>
+
+            <div class="sheets-calc-box">
+                <div class="calc-main-title">RESUMEN DE COTIZACIÓN DE MUESTRAS</div>
+                <div class="calc-sub-title">Flete Courier por Mayor Peso + 5% Gestión (Mín. $500.000 COP)</div>
+                <table class="calc-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">CONCEPTO DE GASTO MUESTRA</th>
+                            <th style="width: 15%;">UNIDAD</th>
+                            <th style="width: 20%;">TOTAL USD</th>
+                            <th style="width: 20%;">TOTAL COP</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Valor Total Muestras (FOB)</td>
+                            <td>USD</td>
+                            <td id="m-res-fob" style="text-align:right; font-weight:bold;">$0,00</td>
+                            <td id="m-res-fob-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Peso Total Aplicado</td>
+                            <td>Kg</td>
+                            <td id="m-res-peso" style="text-align:right; font-weight:bold;" colspan="2">0.00 Kg</td>
+                        </tr>
+                        <tr>
+                            <td>Costo Flete Courier Internacional</td>
+                            <td>USD</td>
+                            <td id="m-res-flete" style="text-align:right; font-weight:bold;">$0,00</td>
+                            <td id="m-res-flete-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Impuestos Aproximados y Cargos Extra</td>
+                            <td>USD</td>
+                            <td id="m-res-impuestos" style="text-align:right; font-weight:bold;">$0,00</td>
+                            <td id="m-res-impuestos-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr>
+                            <td>Honorarios Empresa (5% o Mín. $500.000 COP)</td>
+                            <td>USD</td>
+                            <td id="m-res-honorarios" style="text-align:right; font-weight:bold;">$0,00</td>
+                            <td id="m-res-honorarios-cop" style="text-align:right;">$0</td>
+                        </tr>
+                        <tr class="section-header-row">
+                            <td colspan="2">INVERSIÓN TOTAL ESTIMADA MUESTRAS</td>
+                            <td id="m-res-total" style="text-align:right; font-size:14px; font-weight:900;">$0,00</td>
+                            <td id="m-res-total-cop" style="text-align:right; font-size:14px; font-weight:900;">$0</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dashboard-kpi-container">
+                <div class="kpi-card">
+                    <div class="kpi-title">TOTAL MUESTRAS + ENVÍO (USD)</div>
+                    <div class="kpi-value" id="m-kpi-usd">$0,00</div>
+                </div>
+                <div class="kpi-card" style="border-left-color: #8da9c4;">
+                    <div class="kpi-title">TOTAL EQUIVALENTE EN PESOS (COP)</div>
+                    <div class="kpi-value" id="m-kpi-cop">$0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORIAL NUBE SUPABASE + LOCAL -->
+        <div class="history-panel">
+            <div class="history-header">
+                <div class="history-title">📊 HISTORIAL GENERAL DE COTIZACIONES (SUPABASE NUBE)</div>
+                <div class="history-actions">
+                    <input type="search" id="history-search" class="history-search-input" placeholder="🔍 Buscar cotización, cliente...">
+                    <button type="button" id="btn-export-excel" class="btn-export-excel">📥 Descargar en Excel (CSV)</button>
+                    <button type="button" id="btn-clear-history" class="btn-clear-history">🗑️ Limpiar Caché Local</button>
+                </div>
+            </div>
+            <div style="max-height: 150px; overflow-y: auto;">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo</th>
+                            <th>N.° Cotización</th>
+                            <th>Cliente</th>
+                            <th>Detalle / Producto</th>
+                            <th>Total (USD)</th>
+                            <th>Total (COP)</th>
+                            <th style="width: 50px; text-align:center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-table-body">
+                        <tr><td colspan="8" style="text-align:center; color:#94a3b8;">Cargando registros desde la nube...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="commercial-notes">
+            <strong>NOTAS IMPORTANTES Y AVISO COMERCIAL</strong>
+            <ul>
+                <li>Cotización sujeta a confirmación de disponibilidad en fábrica y espacio en courier.</li>
+                <li>El flete se calcula con base en el peso mayor entre el peso real y volumétrico.</li>
+                <li>Los honorarios de gestión aplican con una tarifa del 5% o mínimo de $500.000 COP.</li>
+            </ul>
+        </div>
+
+        <div class="action-buttons-row">
+            <button type="button" id="btn-save-cloud" class="btn-save-cloud">💾 GUARDAR EN NUBE</button>
+            <button type="button" id="btn-print-save" class="btn-print">🖨️ GUARDAR E IMPRIMIR / PDF</button>
+        </div>
+
+        <div class="footer-info">
+            <span>📞 (+57) 321-784-2015</span>
+            <span>✉️ asapdigerencia@gmail.com</span>
+            <span>NIT 901.589.725-8</span>
+            <span>📍 Calle 41 No. 43 - 98 OF 13, Barranquilla</span>
+        </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
+
