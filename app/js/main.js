@@ -80,6 +80,20 @@ async function waitForActiveViewImages() {
     );
 }
 
+function syncPrintMirrorTextareas() {
+    const pairs = [
+        ['prod-spec', 'prod-spec-print'],
+        ['m-prod-spec', 'm-prod-spec-print']
+    ];
+    pairs.forEach(([srcId, destId]) => {
+        const src = document.getElementById(srcId);
+        const dest = document.getElementById(destId);
+        if (src && dest) {
+            dest.textContent = src.value.trim();
+        }
+    });
+}
+
 async function prepareCurrentQuotePayload() {
     const isPrincipal = quoteStore.vistaActual === 'principal';
 
@@ -158,6 +172,7 @@ async function guardarCotizacion({ printAfter = false } = {}) {
 
         await cargarHistorialEnTabla();
         if (printAfter) {
+            syncPrintMirrorTextareas();
             await waitForActiveViewImages();
             window.print();
         }
@@ -243,6 +258,8 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btn-print-save').addEventListener('click', () => {
         guardarCotizacion({ printAfter: true });
     });
+
+    window.addEventListener('beforeprint', syncPrintMirrorTextareas);
 
     if (sessionStorage.getItem(SESSION_AUTH_KEY) === '1') {
         unlockApp();

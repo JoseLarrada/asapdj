@@ -849,3 +849,7 @@
     border-left-color: #ef4444;
 }
 
+.print-only-text {
+    display: none;
+}
+

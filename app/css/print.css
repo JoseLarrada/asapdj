@@ -1,7 +1,7 @@
 /* IMPRESIÓN Y PDF 100% PROFESIONAL Y ESTÉTICA (CARTA) */
 @page {
     size: letter portrait;
-    margin: 6mm 7mm;
+    margin: 9mm 8mm;
 }
 
 @media print {
@@ -36,8 +36,28 @@
     .btn-delete-muestra-hover,
     .btn-change-thumb,
     .history-panel,
-    .image-box span {
+    .image-box span,
+    textarea#prod-spec,
+    textarea#m-prod-spec {
         display: none !important;
+    }
+
+    ::placeholder {
+        color: transparent !important;
+    }
+
+    .print-only-text {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        padding: 4px 6px !important;
+        border: 1px solid #a3bac3 !important;
+        border-radius: 4px !important;
+        background: #ffffff !important;
+        color: #1d2d44 !important;
+        font-size: 8.5px !important;
+        line-height: 1.3 !important;
+        min-height: 22px !important;
     }
 
     #app-container {
@@ -165,19 +185,21 @@
         margin-bottom: 4px !important;
         padding: 4px !important;
         font-size: 9.5px !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
     }
 
     .image-box {
-        min-height: 105px !important;
-        max-height: 135px !important;
+        min-height: 95px !important;
+        max-height: none !important;
         padding: 4px !important;
-        overflow: hidden !important;
+        overflow: visible !important;
         border: 1px solid var(--border-color) !important;
         background: #ffffff !important;
     }
 
     .gallery-container.single-img img {
-        max-height: 120px !important;
+        max-height: 135px !important;
     }
 
     .gallery-container.multi-img img {
@@ -187,13 +209,33 @@
 
     .aduanas-box,
     .muestras-productos-box,
-    .sheets-calc-box,
+    .sheets-calc-box {
+        overflow: visible !important;
+        margin: 5px 0 !important;
+    }
+
     .dashboard-kpi-container,
+    .kpi-card,
     .commercial-notes,
     .footer-info {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         margin: 5px 0 !important;
+    }
+
+    .calc-table thead {
+        display: table-header-group !important;
+    }
+
+    .calc-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .calc-main-title,
+    .calc-sub-title {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
     }
 
     .aduanas-box,
