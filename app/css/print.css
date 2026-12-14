@@ -111,6 +111,7 @@
     .muestras-productos-box,
     .sheets-calc-box,
     .subpartida-row,
+    .otro-gasto-row,
     .muestra-item-card,
     .impuesto-dinamico-row {
         background: #ffffff !important;
@@ -136,6 +137,11 @@
     .calc-table th,
     .section-header-row {
         background: #eef4f8 !important;
+        color: #0b2545 !important;
+    }
+
+    .info-subtotal-row {
+        background: #e6eff7 !important;
         color: #0b2545 !important;
     }
 
@@ -197,6 +203,7 @@
     }
 
     .subpartida-row,
+    .otro-gasto-row,
     .muestra-item-card,
     .impuesto-dinamico-row {
         padding: 4px !important;

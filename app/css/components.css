@@ -288,6 +288,19 @@
     border-radius: 5px;
 }
 
+/* FILA DE OTROS GASTOS Y CERTIFICACIONES (VISTA 1: COMERCIAL) */
+.otro-gasto-row {
+    display: grid;
+    grid-template-columns: 2.5fr 1fr auto;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 8px;
+    background: #111a2b;
+    padding: 8px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+}
+
 /* FILA DE IMPUESTOS POR PORCENTAJE */
 .impuesto-dinamico-row {
     display: grid;
@@ -558,6 +571,12 @@
 
 .section-header-row {
     background-color: var(--light-bg);
+    font-weight: bold;
+    color: #93c5fd;
+}
+
+.info-subtotal-row {
+    background-color: #132238;
     font-weight: bold;
     color: #93c5fd;
 }

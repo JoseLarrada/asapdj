@@ -13,7 +13,8 @@ export function calculateCommercialQuote({
     tarifaCons,
     descPorc,
     trm,
-    subpartidas
+    subpartidas,
+    otrosGastos = []
 }) {
     let gastosOp = 0;
     if (contenedores >= 2) {
@@ -44,10 +45,20 @@ export function calculateCommercialQuote({
         }
     }
 
+    const totalOtrosGastos = otrosGastos.reduce((acc, row) => acc + (Number(row.valor) || 0), 0);
+    const totalOperacionCliente = totalImpuestos + gastosOp + gastosPortuariosInput + totalOtrosGastos;
+
     const honorarios = provConseguido === 'SI' ? fobTotal * (pComision / 100) : 0;
     const descConsultoria = tarifaCons * (descPorc / 100);
     const subtotalAsesoria = tarifaCons - descConsultoria;
-    const totalUsd = cifTotal + totalImpuestos + gastosOp + gastosPortuariosInput + honorarios + subtotalAsesoria;
+    const totalUsd =
+        cifTotal +
+        totalImpuestos +
+        gastosOp +
+        gastosPortuariosInput +
+        totalOtrosGastos +
+        honorarios +
+        subtotalAsesoria;
     const totalCop = totalUsd * trm;
 
     return {
@@ -55,6 +66,8 @@ export function calculateCommercialQuote({
         fobTotal,
         cifTotal,
         totalImpuestos,
+        totalOtrosGastos,
+        totalOperacionCliente,
         honorarios,
         descConsultoria,
         subtotalAsesoria,
@@ -62,4 +75,3 @@ export function calculateCommercialQuote({
         totalCop
     };
 }
-

@@ -66,12 +66,47 @@ export function agregarSubpartidaFila(subpartidaDefault = '', fobDefault = 0, ar
     calcularTodo();
 }
 
+export function agregarOtroGastoFila(nombreDefault = '', valorDefault = 0) {
+    const container = document.getElementById('otros-gastos-container');
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'otro-gasto-row';
+    rowDiv.innerHTML = `
+        <div class="field-group" style="margin:0;">
+            <label>Concepto (Visto Bueno / Certificación / Otro Gasto)</label>
+            <input type="text" class="otro-gasto-nombre" placeholder="Ej. Visto Bueno INVIMA, Certificado de Origen, ICA..." value="${escapeHtml(nombreDefault)}">
+        </div>
+        <div class="field-group" style="margin:0;">
+            <label>Valor (USD)</label>
+            <input type="number" class="otro-gasto-valor" value="${valorDefault}" step="10">
+        </div>
+        <div style="display:flex; align-items:flex-end; height:100%;">
+            <button type="button" class="btn-delete-row">✕</button>
+        </div>
+    `;
+
+    rowDiv.querySelector('.otro-gasto-valor').addEventListener('input', calcularTodo);
+    rowDiv.querySelector('.btn-delete-row').addEventListener('click', () => {
+        rowDiv.remove();
+        calcularTodo();
+    });
+
+    container.appendChild(rowDiv);
+    calcularTodo();
+}
+
 function readSubpartidasFromDOM() {
     return Array.from(document.querySelectorAll('.subpartida-row')).map((fila) => ({
         code: fila.querySelector('.sub-code').value,
         fob: parseFloat(fila.querySelector('.sub-fob').value) || 0,
         arancel: parseFloat(fila.querySelector('.sub-arancel').value) || 0,
         iva: parseFloat(fila.querySelector('.sub-iva').value) || 0
+    }));
+}
+
+function readOtrosGastosFromDOM() {
+    return Array.from(document.querySelectorAll('#otros-gastos-container .otro-gasto-row')).map((fila) => ({
+        nombre: fila.querySelector('.otro-gasto-nombre').value,
+        valor: parseFloat(fila.querySelector('.otro-gasto-valor').value) || 0
     }));
 }
 
@@ -88,6 +123,7 @@ export function calcularTodo() {
     const trm = parseFloat(document.getElementById('val-trm').value) || 0;
 
     const subpartidas = readSubpartidasFromDOM();
+    const otrosGastos = readOtrosGastosFromDOM();
 
     const res = calculateCommercialQuote({
         provConseguido,
@@ -100,7 +136,8 @@ export function calcularTodo() {
         tarifaCons,
         descPorc,
         trm,
-        subpartidas
+        subpartidas,
+        otrosGastos
     });
 
     document.getElementById('val-gastos').value = res.gastosOp;
@@ -115,6 +152,8 @@ export function calcularTodo() {
     document.getElementById('res-gastos-op-cop').innerText = fmtCOP(res.gastosOp * trm);
     document.getElementById('res-gastos-portuarios').innerText = fmtUSD(gastosPortuariosInput);
     document.getElementById('res-gastos-portuarios-cop').innerText = fmtCOP(gastosPortuariosInput * trm);
+    document.getElementById('res-otros-gastos').innerText = fmtUSD(res.totalOtrosGastos);
+    document.getElementById('res-otros-gastos-cop').innerText = fmtCOP(res.totalOtrosGastos * trm);
     document.getElementById('res-honorarios').innerText = fmtUSD(res.honorarios);
     document.getElementById('res-honorarios-cop').innerText = fmtCOP(res.honorarios * trm);
     document.getElementById('res-consultoria').innerText = fmtUSD(tarifaCons);
@@ -123,6 +162,8 @@ export function calcularTodo() {
     document.getElementById('res-desc-consultoria-cop').innerText = '-' + fmtCOP(res.descConsultoria * trm);
     document.getElementById('res-subtotal-asesoria').innerText = fmtUSD(res.subtotalAsesoria);
     document.getElementById('res-subtotal-asesoria-cop').innerText = fmtCOP(res.subtotalAsesoria * trm);
+    document.getElementById('res-op-cliente').innerText = fmtUSD(res.totalOperacionCliente);
+    document.getElementById('res-op-cliente-cop').innerText = fmtCOP(res.totalOperacionCliente * trm);
     document.getElementById('kpi-usd').innerText = fmtUSD(res.totalUsd);
     document.getElementById('kpi-cop').innerText = fmtCOP(res.totalCop);
 }
@@ -157,7 +198,8 @@ export function serializeCommercialQuote() {
             trm: parseFloat(document.getElementById('val-trm').value) || 0,
             beneficio: document.getElementById('val-beneficio').value
         },
-        subpartidas: readSubpartidasFromDOM()
+        subpartidas: readSubpartidasFromDOM(),
+        otrosGastos: readOtrosGastosFromDOM()
     };
 }
 
@@ -205,6 +247,16 @@ export function hydrateCommercialQuote(payload) {
 
     subpartidas.forEach((row) => {
         agregarSubpartidaFila(row.code ?? '', row.fob ?? 0, row.arancel ?? 0, row.iva ?? 0);
+    });
+
+    const otrosContainer = document.getElementById('otros-gastos-container');
+    otrosContainer.innerHTML = '';
+    const otrosGastos = Array.isArray(payload.otrosGastos) && payload.otrosGastos.length > 0
+        ? payload.otrosGastos
+        : [{ nombre: '', valor: 0 }];
+
+    otrosGastos.forEach((row) => {
+        agregarOtroGastoFila(row.nombre ?? '', row.valor ?? 0);
     });
 
     actualizarTituloImagen();
@@ -267,7 +319,9 @@ export function limpiarComercial(nextCotiz = '') {
     document.getElementById('val-beneficio').value = '100';
 
     document.getElementById('subpartidas-container').innerHTML = '';
+    document.getElementById('otros-gastos-container').innerHTML = '';
     agregarSubpartidaFila('', 0, 0, 0);
+    agregarOtroGastoFila('', 0);
     calcularTodo();
     actualizarTituloImagen();
     return true;
@@ -292,6 +346,9 @@ export function initCommercialView() {
     document.getElementById('btn-add-subpartida').addEventListener('click', () => {
         agregarSubpartidaFila();
     });
+    document.getElementById('btn-add-otro-gasto').addEventListener('click', () => {
+        agregarOtroGastoFila();
+    });
 
     const inputIds = [
         'val-cbm',
@@ -311,4 +368,5 @@ export function initCommercialView() {
     document.getElementById('val-beneficio').addEventListener('change', calcularTodo);
 
     agregarSubpartidaFila('', 0, 0, 0);
+    agregarOtroGastoFila('', 0);
 }

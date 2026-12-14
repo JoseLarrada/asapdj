@@ -147,6 +147,15 @@
                 <div id="subpartidas-container"></div>
             </div>
 
+            <!-- OTROS GASTOS, VISTOS BUENOS Y CERTIFICACIONES -->
+            <div class="aduanas-box">
+                <div class="aduanas-header-row">
+                    <div class="card-header-title" style="margin:0; flex:1; text-align:left; padding:6px 10px;">OTROS GASTOS, VISTOS BUENOS Y CERTIFICACIONES</div>
+                    <button type="button" id="btn-add-otro-gasto" class="btn-add-subpartida">➕ Añadir Otro Gasto</button>
+                </div>
+                <div id="otros-gastos-container"></div>
+            </div>
+
             <!-- TABLA CALCULADORA -->
             <div class="sheets-calc-box">
                 <div class="calc-main-title">COTIZACIÓN RÁPIDA DE IMPORTACIÓN - PANEL DE CÁLCULO</div>
@@ -204,35 +213,40 @@
                             <td>Flete Internacional</td>
                             <td>USD</td>
                             <td><input type="number" id="val-flete" value="0"></td>
-                            <td id="label-honorarios-output">Honorarios Empresa (5%)</td>
-                            <td id="res-honorarios" style="text-align:right;">$0,00</td>
-                            <td id="res-honorarios-cop" style="text-align:right;">$0</td>
+                            <td>Otros Gastos / Certificaciones</td>
+                            <td id="res-otros-gastos" style="text-align:right;">$0,00</td>
+                            <td id="res-otros-gastos-cop" style="text-align:right;">$0</td>
                         </tr>
                         <tr>
                             <td>Gastos operativos fijos</td>
                             <td>USD</td>
                             <td><input type="number" id="val-gastos" value="0" readonly style="background:#0b1220; color:#94a3b8;"></td>
-                            <td>Tarifa Consultoría Comercial</td>
-                            <td id="res-consultoria" style="text-align:right;">$0,00</td>
-                            <td id="res-consultoria-cop" style="text-align:right;">$0</td>
+                            <td id="label-honorarios-output">Honorarios Empresa (5%)</td>
+                            <td id="res-honorarios" style="text-align:right;">$0,00</td>
+                            <td id="res-honorarios-cop" style="text-align:right;">$0</td>
                         </tr>
                         <tr>
                             <td>Gastos Portuarios Input</td>
                             <td>USD</td>
                             <td><input type="number" id="val-gastos-portuarios-input" value="0"></td>
-                            <td>Descuento Consultoría</td>
-                            <td id="res-desc-consultoria" style="text-align:right;">-$0,00</td>
-                            <td id="res-desc-consultoria-cop" style="text-align:right;">-$0</td>
+                            <td>Tarifa Consultoría Comercial</td>
+                            <td id="res-consultoria" style="text-align:right;">$0,00</td>
+                            <td id="res-consultoria-cop" style="text-align:right;">$0</td>
                         </tr>
                         <tr>
                             <td>Seguro Internacional</td>
                             <td>USD</td>
                             <td><input type="number" id="val-seguro" value="0"></td>
+                            <td>Descuento Consultoría</td>
+                            <td id="res-desc-consultoria" style="text-align:right;">-$0,00</td>
+                            <td id="res-desc-consultoria-cop" style="text-align:right;">-$0</td>
+                        </tr>
+                        <tr class="section-header-row">
+                            <td colspan="3">HONORARIOS Y TRM</td>
                             <td>Subtotal Servicios de Asesoría</td>
                             <td id="res-subtotal-asesoria" style="text-align:right;">$0,00</td>
                             <td id="res-subtotal-asesoria-cop" style="text-align:right;">$0</td>
                         </tr>
-                        <tr class="section-header-row"><td colspan="3">HONORARIOS Y TRM</td><td colspan="3"></td></tr>
                         <tr>
                             <td>% Honorarios Empresa</td>
                             <td>% FOB</td>
@@ -261,6 +275,12 @@
                                 </select>
                             </td>
                             <td colspan="3"></td>
+                        </tr>
+                        <tr class="info-subtotal-row">
+                            <td colspan="3">REFERENCIA OPERACIÓN (SIN PAGO DIRECTO A PROVEEDOR)</td>
+                            <td>Gastos de Operación, Aduana y Certificaciones</td>
+                            <td id="res-op-cliente" style="text-align:right;">$0,00</td>
+                            <td id="res-op-cliente-cop" style="text-align:right;">$0</td>
                         </tr>
                     </tbody>
                 </table>
